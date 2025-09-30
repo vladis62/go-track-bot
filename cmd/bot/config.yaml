@@ -1,0 +1,11 @@
+server:
+  host: "0.0.0.0"
+  port: ":8080"
+
+bot:
+  token: "8396322568:AAEBT6d39RGCIfgss7vx9N_9OJBkZ7qoFgM"
+  webhookLink: "https://api.telegram.org/bot"
+  mode: "polling" # "webhook"
+
+database:
+  connectionURI: "postgres://telegrambot:botpassword@localhost:5432/telegrambot?sslmode=disable&pool_max_conns=100&pool_max_conn_lifetime=1h"

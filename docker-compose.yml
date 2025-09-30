@@ -1,0 +1,22 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:15
+    container_name: telegrambot_db
+    restart: always
+    environment:
+      POSTGRES_USER: telegrambot
+      POSTGRES_PASSWORD: botpassword
+      POSTGRES_DB: telegrambot
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    command: >
+      postgres
+      -c max_connections=100
+      -c ssl=off
+
+volumes:
+  db_data:
