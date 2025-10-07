@@ -7,7 +7,7 @@ type Draft struct {
 }
 
 type TrackRequest struct {
-	UserID  TelegramUserID `json:"user_id"`
+	ChatID  TelegramChatID `json:"chat_id"`
 	Link    string         `json:"link"`
 	Tags    string         `json:"tags,omitempty"`
 	Filters string         `json:"filters,omitempty"`

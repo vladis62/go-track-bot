@@ -12,38 +12,40 @@ import (
 )
 
 type Bot struct {
-	API     *tgbotapi.BotAPI
-	Config  *config.Config
-	Logger  *zap.Logger
-	Flow    model.Flow
-	Service *service.Service
+	API        *tgbotapi.BotAPI
+	Config     *config.Config
+	Logger     *zap.Logger
+	Flow       model.Flow
+	Service    *service.Service
+	Repository *repository.Repository
 }
 
 func Init(config *config.Config, logger *zap.Logger, flow model.Flow, service *service.Service, repository *repository.Repository) *Bot {
 	return &Bot{
-		Config:  config,
-		Logger:  logger,
-		Flow:    flow,
-		Service: service,
+		Config:     config,
+		Logger:     logger,
+		Flow:       flow,
+		Service:    service,
+		Repository: repository,
 	}
 }
 
 func (b *Bot) Run() {
 	botAPI, err := b.NewBotAPI()
 	if err != nil {
-		b.Logger.Fatal("failed create new bot api instance", zap.String("error", err.Error()))
+		b.Logger.Fatal("failed create new bot api instance", zap.String("commandErrors", err.Error()))
 	}
 	b.API = botAPI
 
 	if err := b.SetBotCommands(); err != nil {
-		b.Logger.Fatal("failed set bot commands", zap.String("error", err.Error()))
+		b.Logger.Fatal("failed set bot commands", zap.String("commandErrors", err.Error()))
 	}
 	var updates tgbotapi.UpdatesChannel
 
 	switch b.Config.Bot.Mode {
 	case "webhook":
 		if err := b.SetWebhook(); err != nil {
-			b.Logger.Fatal("failed set webhook", zap.String("error", err.Error()))
+			b.Logger.Fatal("failed set webhook", zap.String("commandErrors", err.Error()))
 		}
 
 		go b.StartWebhookServer()
@@ -140,13 +142,13 @@ func (b *Bot) SetBotCommands() error {
 
 func (b *Bot) StartWebhookServer() {
 	if err := http.ListenAndServe(b.Config.Server.Host+b.Config.Server.Port, nil); err != nil {
-		b.Logger.Fatal("failed start http server", zap.String("error", err.Error()))
+		b.Logger.Fatal("failed start http server", zap.String("commandErrors", err.Error()))
 	}
 }
 
 func (b *Bot) SendMessage(msg tgbotapi.Chattable) {
 	_, err := b.API.Request(msg)
 	if err != nil {
-		b.Logger.Error("failed send message to bot", zap.String("error", err.Error()))
+		b.Logger.Error("failed send message to bot", zap.String("commandErrors", err.Error()))
 	}
 }

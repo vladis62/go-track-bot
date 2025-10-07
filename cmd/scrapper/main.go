@@ -31,6 +31,6 @@ func main() {
 	logger.Info("success connected to database")
 
 	if err := http.ListenAndServe(cfg.Server.Host+cfg.Server.Port, nil); err != nil {
-		logger.Fatal("failed start http server", zap.String("error", err.Error()))
+		logger.Fatal("failed start http server", zap.String("commandErrors", err.Error()))
 	}
 }

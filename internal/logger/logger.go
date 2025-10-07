@@ -14,7 +14,7 @@ func GetLogger() zap.Logger {
 	// zapConfig.DisableCaller = true // uncomment for debug
 	logger, err := zapConfig.Build()
 	if err != nil {
-		log.Fatalf("error setup zap logger: %s", err.Error())
+		log.Fatalf("commandErrors setup zap logger: %s", err.Error())
 	}
 
 	logger.Info("success setup zap logger")

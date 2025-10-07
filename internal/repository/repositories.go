@@ -1,16 +1,15 @@
 package repository
 
-import "github.com/jackc/pgx/v5/pgxpool"
+import (
+	"github.com/es-debug/backend-academy-2024-go-template/internal/service"
+)
 
 type Repository struct {
-	Start   *Start
-	Profile *Profile
+	Command *service.Commands
 }
 
-// function to initialize all repositories
-func Init(dbPool pgxpool.Pool) *Repository {
+func Init() *Repository {
 	return &Repository{
-		Start:   &Start{db: dbPool},
-		Profile: &Profile{db: dbPool},
+		Command: service.NewCommands(),
 	}
 }
